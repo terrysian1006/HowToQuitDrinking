@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戒酒入門教學簡報</title>
+<style>
+  :root {
+    --bg: #f6f1e7; --card: #fffdf8; --ink: #1f2a2e; --muted: #5d6b70;
+    --teal: #1f6f6b; --teal-soft: #dcefeb; --coral: #d9644a; --coral-soft: #fbe3dc;
+    --line: #e4dccd;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    line-height: 1.6; overflow: hidden;
+  }
+  .deck { height: 100%; position: relative; }
+  .slide {
+    position: absolute; inset: 0; display: none; flex-direction: column;
+    padding: clamp(20px, 5vw, 64px) clamp(16px, 7vw, 110px) 96px;
+    overflow-y: auto;
+  }
+  .slide.active { display: flex; animation: in .35s ease; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .tag {
+    align-self: flex-start; font-size: .85rem; letter-spacing: .08em; color: var(--teal);
+    background: var(--teal-soft); padding: 2px 12px; border-radius: 99px; margin-bottom: 14px;
+  }
+  h1 { font-size: clamp(1.9rem, 5vw, 3.4rem); line-height: 1.25; margin: 0 0 18px; }
+  h2 { font-size: clamp(1.5rem, 3.6vw, 2.4rem); line-height: 1.3; margin: 0 0 20px; }
+  p, li { font-size: clamp(1.02rem, 2vw, 1.35rem); }
+  ul, ol { margin: 0; padding-left: 1.3em; }
+  li { margin: 8px 0; }
+  .lead { color: var(--muted); font-size: clamp(1.05rem, 2.2vw, 1.45rem); }
+  .big { font-size: clamp(2.6rem, 9vw, 5.5rem); font-weight: 800; color: var(--teal); line-height: 1.1; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+  .card b { color: var(--teal); }
+  .warn { background: var(--coral-soft); border-color: #f1c2b5; }
+  .warn h2, .warn b { color: #a63d26; }
+  .warn .tag { background: #f6cfc3; color: #a63d26; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: clamp(.95rem, 1.8vw, 1.2rem); }
+  th { background: var(--teal-soft); color: var(--teal); }
+  .steps { display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0 18px; }
+  .step { flex: 1 1 180px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  .step span { display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #fff; text-align: center; line-height: 30px; margin-right: 8px; font-weight: 700; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px; margin: 10px 0; }
+  summary { cursor: pointer; font-size: clamp(1.02rem, 2vw, 1.3rem); font-weight: 600; }
+  details[open] summary { color: var(--teal); }
+  .note { color: var(--muted); font-size: .95rem; margin-top: auto; padding-top: 16px; }
+  .phone { font-size: clamp(1.4rem, 3.4vw, 2.2rem); font-weight: 800; color: var(--coral); }
+  .cover { justify-content: center; background: linear-gradient(135deg, #1f6f6b 0%, #2f8a7f 60%, #e9b48a 140%); color: #fff; }
+  .cover .tag { background: rgba(255,255,255,.18); color: #fff; }
+  .cover .lead, .cover .note { color: #eaf5f2; }
+  .wiki-ref {
+    position: absolute; left: clamp(16px, 7vw, 110px); bottom: 64px; font-size: .85rem; color: var(--muted);
+  }
+  .cover .wiki-ref { color: #eaf5f2; }
+  .wiki-ref a { color: inherit; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: rgba(246,241,231,.94); border-top: 1px solid var(--line); z-index: 5; }
+  .bar button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 6px 16px; font-size: 1rem; cursor: pointer; }
+  .bar button:disabled { opacity: .35; cursor: default; }
+  .progress { position: fixed; top: 0; left: 0; height: 4px; background: var(--coral); transition: width .3s; z-index: 6; }
+  #count { color: var(--muted); font-variant-numeric: tabular-nums; }
+  @media print {
+    body { overflow: visible; } .slide { position: relative; display: flex !important; page-break-after: always; min-height: 100vh; }
+    .bar, .progress { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck">
+
+<section class="slide cover" data-role="cover" data-wiki="index">
+  <span class="tag">戒酒入門｜教學簡報</span>
+  <h1>想少喝或戒酒，<br>可以從哪裡開始？</h1>
+  <p class="lead">一份給初學者的入門簡報。內容全部來自「戒酒入門 LLM Wiki」，Wiki 再整理自世界衛生組織、衛福部、NIAAA、NHS 的公開衛教資料。</p>
+  <p class="note">這不是醫療建議。有戒斷症狀或身心不適，請就醫。按 → 或下方按鈕翻頁。</p>
+</section>
+
+<section class="slide" data-role="goal" data-wiki="index">
+  <span class="tag">學習目標</span>
+  <h2>看完這份簡報，你會知道三件事</h2>
+  <div class="grid">
+    <div class="card"><b>① 算清楚</b><p>怎麼判斷自己喝了多少、需不需要擔心。</p></div>
+    <div class="card"><b>② 自己做得到的事</b><p>減量的步驟、撐過衝動、拒絕勸酒。</p></div>
+    <div class="card"><b>③ 什麼時候找專業</b><p>哪些情況不能自己硬撐，在台灣可以找誰。</p></div>
+  </div>
+</section>
+
+<section class="slide" data-role="concept" data-wiki="01">
+  <span class="tag">觀念｜為什麼要在意</span>
+  <h2>喝酒沒有「安全量」</h2>
+  <ul>
+    <li>世界衛生組織在 2023 年 1 月指出：就健康而言，<b>風險從第一杯就開始</b>。</li>
+    <li>酒精是<b>第一類致癌物</b>，和菸草、石綿同一等級，至少會導致七種癌症。</li>
+    <li>歐洲的飲酒相關癌症，約有一半發生在<b>不是重度飲酒</b>的人身上。</li>
+  </ul>
+  <p class="note">所以「我只是小酌」不代表沒有風險。</p>
+</section>
+
+<section class="slide" data-role="concept" data-wiki="02">
+  <span class="tag">觀念｜先學會算</span>
+  <h2>台灣的 1 單位 = <span class="big">10</span> 公克純酒精</h2>
+  <p>建議每天：男性不超過 <b>2</b> 單位、女性不超過 <b>1</b> 單位，但衛福部也強調「不喝最健康」。</p>
+  <table>
+    <tr><th>每日上限</th><th>男性</th><th>女性</th></tr>
+    <tr><td>啤酒</td><td>508 毫升</td><td>254 毫升</td></tr>
+    <tr><td>紅酒</td><td>212 毫升</td><td>106 毫升</td></tr>
+    <tr><td>58% 高粱</td><td>42 毫升</td><td>21 毫升</td></tr>
+  </table>
+  <p class="note">一罐 330 毫升的啤酒，女性喝完就超過每日上限了。</p>
+</section>
+
+<section class="slide" data-role="concept" data-wiki="02">
+  <span class="tag">觀念｜看國外資料前</span>
+  <h2>美國的「一杯」比台灣的「一單位」大</h2>
+  <p>美國 1 標準杯 = <b>14 公克</b>純酒精，大約是：</p>
+  <div class="steps">
+    <div class="step">5% 啤酒<br><b>約 355 毫升</b></div>
+    <div class="step">12% 葡萄酒<br><b>約 148 毫升</b></div>
+    <div class="step">40% 烈酒<br><b>約 44 毫升</b></div>
+  </div>
+  <p>國外說「一天兩杯」＝ 28 公克 ＝ 台灣的 <b>2.8 單位</b>，不能直接套用。</p>
+  <p class="note">實際倒的量常常比標準量多，一大杯可能就含好幾杯。</p>
+</section>
+
+<section class="slide" data-role="self-check" data-wiki="03">
+  <span class="tag">自我評估</span>
+  <h2>我需要擔心嗎？用 AUDIT 測一測</h2>
+  <div class="grid">
+    <div class="card"><b>男性 8 分以上</b><br><b>女性 6 分以上</b><p>可能有問題性飲酒或酒癮的風險：先減少飲酒，並到精神科、身心科或成癮科請醫師評估。</p></div>
+    <div class="card"><b>記得</b><p>自我檢測只是篩檢，不等於診斷；分數低也不代表喝酒沒有風險。</p></div>
+  </div>
+</section>
+
+<section class="slide" data-role="method" data-wiki="04">
+  <span class="tag">方法｜選一條路</span>
+  <h2>減量還是戒酒？</h2>
+  <p>治療通常以<b>完全戒酒</b>為目標，尤其是已經依賴酒精的人。還沒準備好的話，可以先減量：</p>
+  <div class="steps">
+    <div class="step"><span>1</span><b>記錄</b><br>每喝一杯就記，最好喝之前記。</div>
+    <div class="step"><span>2</span><b>量清楚</b><br>在家用量杯，外食留意倒太多。</div>
+    <div class="step"><span>3</span><b>設界線</b><br>一週喝幾天、每次幾杯，排「無酒日」。</div>
+  </div>
+  <p class="note">努力兩到三個月還是沒進展，就考慮完全戒酒或尋求專業協助。</p>
+</section>
+
+<section class="slide warn" data-role="safety" data-wiki="05">
+  <span class="tag">⚠️ 安全第一</span>
+  <h2>已經依賴酒精的人，不要自己突然停酒</h2>
+  <ul>
+    <li>戒斷症狀：焦慮、失眠、噁心、手抖、冒汗；嚴重時會<b>幻覺、意識混亂、癲癇</b>。</li>
+    <li>通常在最後一次喝酒後 6 到 12 小時出現，一般持續 3 到 7 天。</li>
+    <li>要<b>先就醫</b>：醫師可以開藥減輕症狀，需要時住院照護。</li>
+    <li>出現癲癇、幻覺或意識混亂，<b>立刻撥 119</b>，不要自己開車。</li>
+  </ul>
+</section>
+
+<section class="slide" data-role="method" data-wiki="06">
+  <span class="tag">方法｜每天都能練</span>
+  <h2>想喝的衝動來了，怎麼撐過去？</h2>
+  <p class="lead">衝動很常見，而且是短暫的，會像海浪一樣升高再退去。</p>
+  <div class="grid">
+    <div class="card"><b>離開情境</b><p>避開誘人的場合，通常最有效。</p></div>
+    <div class="card"><b>看理由小卡</b><p>把想改變的理由寫下來，衝動來時拿出來看。</p></div>
+    <div class="card"><b>打給信任的人</b><p>找人聊一聊。</p></div>
+    <div class="card"><b>轉移注意力</b><p>散步、洗澡、冥想或做興趣。</p></div>
+  </div>
+</section>
+
+<section class="slide" data-role="method" data-wiki="06">
+  <span class="tag">方法｜社交場合</span>
+  <h2>被勸酒時，可以這樣說</h2>
+  <ul>
+    <li><b>「不用了，謝謝。」</b>簡短、清楚、友善，不需要找藉口，看著對方說。</li>
+    <li><b>跳針法</b>：先回應對方的話，再重複同一句拒絕；還是沒用就走開。</li>
+    <li><b>事前練習</b>：想好對方會說什麼，寫下回答、大聲練習。</li>
+    <li>記得是「<b>我決定不喝</b>」，不是「我不被允許喝」。</li>
+  </ul>
+</section>
+
+<section class="slide" data-role="resource" data-wiki="07,05">
+  <span class="tag">資源｜不用只靠意志力</span>
+  <h2>專業可以幫什麼？</h2>
+  <div class="grid">
+    <div class="card"><b>藥物治療</b><p>有降低想喝衝動、減輕停酒不適等藥物。不會成癮，但一定要由醫師評估開立。</p></div>
+    <div class="card"><b>心理治療</b><p>認知行為治療、動機增強治療、伴侶或家庭諮商等。大多數接受治療的人都能從中受益。</p></div>
+  </div>
+</section>
+
+<section class="slide" data-role="resource" data-wiki="08">
+  <span class="tag">資源｜台灣</span>
+  <h2>在台灣，遇到什麼情況找誰？</h2>
+  <table>
+    <tr><th>情況</th><th>可以找</th></tr>
+    <tr><td>不確定要不要治療</td><td><b>0800-255959</b> 戒酒專線（週一至週六 上午 9 點到下午 5 點）</td></tr>
+    <tr><td>想就醫、想知道補助</td><td>138 家指定機構；補助每人每年最高 4 萬元</td></tr>
+    <tr><td>情緒很低落、想放棄</td><td><b>1925</b> 安心專線（24 小時）</td></tr>
+    <tr><td>癲癇、幻覺、緊急危險</td><td><b>119</b></td></tr>
+  </table>
+</section>
+
+<section class="slide" data-role="method" data-wiki="09">
+  <span class="tag">方法｜如果破戒了</span>
+  <h2>又喝了，怎麼辦？</h2>
+  <p class="big" style="font-size:clamp(1.8rem,5vw,3rem)">復發是暫時的挑戰，<br>不是失敗。</p>
+  <ul>
+    <li>戒酒過程中再度喝酒很常見，尤其壓力大或碰到過去一起喝的人和地點時。</li>
+    <li>回到原本的計畫，持續和醫療人員追蹤。</li>
+    <li>找出這次的誘因，下次提早準備。</li>
+  </ul>
+</section>
+
+<section class="slide" data-role="quiz" data-wiki="02,03,05">
+  <span class="tag">小測驗｜點題目看答案</span>
+  <h2>考考你</h2>
+  <details><summary>Q1｜台灣的 1 單位，是幾公克純酒精？</summary><p>10 公克。美國的 1 標準杯是 14 公克，比較大。</p></details>
+  <details><summary>Q2｜女性 AUDIT 幾分以上，建議找醫師評估？</summary><p>6 分以上（男性是 8 分以上）。</p></details>
+  <details><summary>Q3｜每天都喝很多的人，可以明天就直接不喝嗎？</summary><p>不建議自己突然停酒，可能出現危險的戒斷症狀。要先就醫，在醫療協助下停酒。</p></details>
+</section>
+
+<section class="slide" data-role="summary" data-wiki="index,08,05">
+  <span class="tag">重點回顧</span>
+  <h2>帶走三句話、三個號碼</h2>
+  <ol>
+    <li>喝酒沒有安全量；先用「單位」算清楚自己喝多少。</li>
+    <li>自己可以做：記錄、設界線、撐過衝動、練習拒絕。</li>
+    <li>已依賴酒精的人不要自己突然停酒，先找專業。</li>
+  </ol>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><span class="phone">0800-255959</span><p>戒酒專線</p></div>
+    <div class="card"><span class="phone">1925</span><p>安心專線</p></div>
+    <div class="card"><span class="phone">119</span><p>緊急危險</p></div>
+  </div>
+</section>
+
+<section class="slide" data-role="sources" data-wiki="index">
+  <span class="tag">資料來源</span>
+  <h2>這份簡報從哪裡來？</h2>
+  <p>每一張投影片左下角都標了它用到的 Wiki 頁面。Wiki 整理自 17 篇官方衛教資料：</p>
+  <ul>
+    <li>世界衛生組織（WHO）歐洲區域辦公室</li>
+    <li>衛生福利部（心理健康司、心理及口腔健康司）</li>
+    <li>美國國家酒精濫用與酒癮研究院（NIAAA）</li>
+    <li>英國國民保健署（NHS）</li>
+  </ul>
+  <p class="note">完整來源網址見 Wiki 的目錄頁。本簡報為課堂作業，不是醫療建議。</p>
+</section>
+
+</main>
+<nav class="bar">
+  <button id="prev" aria-label="上一張">← 上一張</button>
+  <span id="count"></span>
+  <button id="next" aria-label="下一張">下一張 →</button>
+</nav>
+<script>
+  // 放在 GitHub Pages 時自動連到同一個 repo 的 wiki/；在自己電腦打開時連到旁邊的 wiki 資料夾
+  const gh = location.hostname.match(/^(.+)\.github\.io$/);
+  const parts = location.pathname.split("/").filter(Boolean);           // 例如 [repo, "llm-wiki", "slides", ...]
+  const sub = parts.slice(1, parts.indexOf("slides")).map(x => x + "/").join("");
+  const WIKI_BASE = gh ? `https://github.com/${gh[1]}/${parts[0]}/blob/main/${sub}wiki/` : "../wiki/";
+  const WIKI_PAGES = {
+    index: ["index.md", "目錄"], "01": ["01_飲酒沒有安全量.md", "飲酒沒有安全量"],
+    "02": ["02_酒精單位與標準杯.md", "酒精單位與標準杯"], "03": ["03_AUDIT自我檢測.md", "AUDIT 自我檢測"],
+    "04": ["04_減量還是戒酒.md", "減量還是戒酒"], "05": ["05_安全停酒與戒斷症狀.md", "安全停酒與戒斷症狀"],
+    "06": ["06_日常因應技巧.md", "日常因應技巧"], "07": ["07_專業治療.md", "專業治療"],
+    "08": ["08_台灣求助資源.md", "台灣的求助資源"], "09": ["09_復發了怎麼辦.md", "復發了怎麼辦"]
+  };
+  const slides = [...document.querySelectorAll(".slide")];
+  slides.forEach(s => {
+    const refs = s.dataset.wiki.split(",").map(id => {
+      const [file, name] = WIKI_PAGES[id.trim()];
+      return `<a href="${WIKI_BASE}${encodeURI(file)}" target="_blank" rel="noopener">${name}</a>`;
+    });
+    s.insertAdjacentHTML("beforeend", `<div class="wiki-ref">📚 Wiki：${refs.join("、")}</div>`);
+  });
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  const show = n => {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle("active", k === i));
+    document.getElementById("count").textContent = `${i + 1} / ${slides.length}`;
+    document.getElementById("progress").style.width = `${(i + 1) / slides.length * 100}%`;
+    document.getElementById("prev").disabled = i === 0;
+    document.getElementById("next").disabled = i === slides.length - 1;
+    history.replaceState(null, "", `#${i + 1}`);
+  };
+  document.getElementById("prev").onclick = () => show(i - 1);
+  document.getElementById("next").onclick = () => show(i + 1);
+  document.addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  });
+  let x0 = null;
+  document.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  window.addEventListener("hashchange", () => show((parseInt(location.hash.slice(1)) || 1) - 1));
+  show(i);
+</script>
+</body>
+</html>
