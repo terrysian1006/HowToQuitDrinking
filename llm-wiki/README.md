@@ -1,8 +1,8 @@
 # 戒酒入門 LLM Wiki ＋ 教學 HTML 簡報
 
-生成式 AI 課第 10 週作業。先用「先討論、後生成」建立一個戒酒入門的 LLM Wiki，再讓 AI 只根據這個 Wiki 製作教學簡報。
+先用「先討論、後生成」建立一個戒酒入門的 LLM Wiki，再讓 AI 只根據這個 Wiki 製作教學簡報！
 
-| 想看什麼 | 檔案 |
+| 主題 | 檔案 |
 |---|---|
 | Wiki 目錄 | [wiki/index.md](wiki/index.md) |
 | 教學簡報 | [slides/index.html](slides/index.html) |
